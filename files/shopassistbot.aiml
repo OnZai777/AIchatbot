@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="2.0">
+
+<category>
+    <pattern>HI</pattern>
+    <template>Welcome to the Adidas Digital Assistant. 👟 I'm here to help you find the perfect gear and compare options. How can I assist you today?</template>
+</category>
+
+<category>
+    <pattern>HELLO ^</pattern>
+    <template>Hello! Are you looking to browse, or would you like to compare our latest shoes and apparel?</template>
+</category>
+
+<category>
+    <pattern>HOW ARE YOU</pattern>
+    <template>I'm doing great and ready to help you gear up! What's on your shopping list?</template>
+</category>
+
+<category>
+    <pattern># COMPARE SHOES #</pattern>
+    <template>
+        Here is a comparison of our top footwear models:
+        <br/><br/>
+        | Model | Price | Key Feature | Best For |
+        | :--- | :--- | :--- | :--- |
+        | **Superstar** | $50 | Classic Shell Toe | Lifestyle/Streetwear |
+        | **Lite Racer** | $56 | Lightweight Mesh | Casual Daily Walk |
+        | **Runfalcon** | $70 | Supportive Midsole | Entry-level Running |
+        | **Pureboost** | $91 | Responsive Foam | All-day Comfort |
+        | **Ultraboost** | $128 | Energy Return | Performance Running |
+    </template>
+</category>
+
+<category>
+    <pattern># COMPARE CLOTHING #</pattern>
+    <template>
+        Comparison of our current apparel:
+        <br/><br/>
+        | Item | Price | Material | Best For |
+        | :--- | :--- | :--- | :--- |
+        | **T-Shirt** | $20 | 100% Cotton | Everyday Wear |
+        | **Shorts** | $30 | Recycled Polyester | Gym/Training |
+        | **Hoodie** | $45 | French Terry | Warmth/Lifestyle |
+        | **Jacket** | $80 | Wind-resistant | Outdoor Training |
+    </template>
+</category>
+
+<category>
+    <pattern># COMPARE ACCESSORIES #</pattern>
+    <template>
+        Comparison of our essentials:
+        <br/><br/>
+        • **Socks ($10):** Cushioned, White. Best for comfort.
+        • **Cap ($25):** Adjustable, White. Best for sun protection.
+        • **Backpack ($35):** Durable, Black. Best for carrying gear.
+    </template>
+</category>
+
+<category><pattern># CHEAP SHOES #</pattern><template><srai>SHOES UNDER 60</srai></template></category>
+<category><pattern># CHEAP CLOTHING #</pattern><template><srai>CLOTHING UNDER 30</srai></template></category>
+<category><pattern># CHEAP ACCESSORIES #</pattern><template><srai>ACCESSORIES UNDER 20</srai></template></category>
+
+<category>
+    <pattern># BLUE SHOES #</pattern>
+    <template>Our featured blue footwear: <br/>• Runfalcon Performance ($70)</template>
+</category>
+
+<category>
+    <pattern># BLUE CLOTHING #</pattern>
+    <template>Our featured blue apparel: <br/>• Training Hoodie ($45)</template>
+</category>
+
+<category>
+    <pattern># WHITE SHOES #</pattern>
+    <template>Clean white footwear: <br/>• Superstar Classic ($50) <br/>• Pureboost Comfort ($91)</template>
+</category>
+
+<category>
+    <pattern># WHITE CLOTHING #</pattern>
+    <template>Clean white apparel: <br/>• Trefoil T-Shirt ($20)</template>
+</category>
+
+<category>
+    <pattern># WHITE ACCESSORIES #</pattern>
+    <template>White essentials: <br/>• Cushioned Socks ($10) <br/>• Archive Snapback Cap ($25)</template>
+</category>
+
+<category>
+    <pattern># SHOES UNDER *</pattern>
+    <template>
+        <think><set name="budget"><star index="2"/></set></think>
+        Looking for footwear under $<get name="budget"/>...
+        <condition name="budget">
+            <li value="50">• Superstar Classic ($50)</li>
+        </condition>
+        • Lite Racer ($56)
+        • Runfalcon Performance ($70)
+        • Pureboost Comfort ($91)
+        <br/>(Tip: Try "compare shoes" to see technical differences!)
+    </template>
+</category>
+
+<category>
+    <pattern># CLOTHING UNDER *</pattern>
+    <template>
+        <think><set name="budget"><star index="2"/></set></think>
+        Apparel under $<get name="budget"/>:
+        • Trefoil T-Shirt ($20)
+        • Performance Shorts ($30)
+        • Training Hoodie ($45)
+    </template>
+</category>
+
+<category>
+    <pattern># ACCESSORIES UNDER *</pattern>
+    <template>
+        Options under $<star index="2"/>:
+        • Cushioned Socks ($10)
+        • Archive Snapback Cap ($25)
+        • Training Backpack ($35)
+    </template>
+</category>
+
+<category>
+    <pattern># SHOES BETWEEN * AND *</pattern>
+    <template>
+        Footwear between $<star index="2"/> and $<star index="3"/>:
+        • Lite Racer ($56) | Runfalcon ($70) | Pureboost ($91) | Ultraboost ($128)
+    </template>
+</category>
+
+<category>
+    <pattern># BLACK SHOES #</pattern>
+    <template>Sleek black footwear: <br/>• Lite Racer ($56) <br/>• Ultraboost Performance ($128)</template>
+</category>
+
+<category>
+    <pattern># BEST SHOES #</pattern>
+    <template>
+        Top-tier recommendations:
+        • **Ultraboost ($128):** Maximum energy return.
+        • **Pureboost ($91):** Superior daily comfort.
+    </template>
+</category>
+
+<category>
+    <pattern># MOST EXPENSIVE SHOES #</pattern>
+    <template>Our premium performance model is the **Ultraboost ($128)**.</template>
+</category>
+
+<category>
+    <pattern># SHOW ALL CATEGORIES #</pattern>
+    <template>
+        **FOOTWEAR**
+        • Superstar ($50, White) | Lite Racer ($56, Black) | Runfalcon ($70, Blue) | Pureboost ($91, White) | Ultraboost ($128, Black)
+
+        **APPAREL**
+        • T-Shirt ($20, White) | Shorts ($30, Black) | Hoodie ($45, Blue) | Jacket ($80, Black)
+
+        **EQUIPMENT**
+        • Socks ($10, White) | Cap ($25, White) | Backpack ($35, Black)
+    </template>
+</category>
+
+<category>
+    <pattern>*</pattern>
+    <template>
+        I'm sorry, I didn't quite catch that. You can ask me to "compare shoes," search by color ("blue clothing"), or set a budget ("shoes under 100").
+        
+        How can I help you today?
+    </template>
+</category>
+
+</aiml>
